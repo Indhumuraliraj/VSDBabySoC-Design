@@ -1,1 +1,229 @@
-# VSDBabySoC-Design
+# VSDBabySoC – RISC-V DAC Output Analysis
+
+## 1. Objective
+
+The objective of this task is to calculate the theoretical period of one complete rising and falling DAC output waveform by analyzing the RISC-V assembly program.
+
+The calculated clock cycles and waveform period are then compared with the actual simulation results obtained using Icarus Verilog and GTKWave.
+
+The analysis includes:
+- Understanding the VSDBabySoC architecture.
+- Analyzing the RISC-V assembly instructions.
+- Calculating rising and falling loop iterations.
+- Calculating branch penalties.
+- Determining the first-pass and second-pass clock cycles.
+- Measuring the DAC output period in GTKWave.
+
+---
+
+## 2. VSDBabySoC Architecture
+
+VSDBabySoC is a mixed-signal System-on-Chip consisting of three major IP blocks:
+
+1. PLL (Phase-Locked Loop)
+2. RISC-V processor (RVMYTH)
+3. DAC (Digital-to-Analog Converter)
+
+### Block Diagram
+
+![VSDBabySoC Block Diagram](images/01-block-diagram.jpg)
+
+### Working Explanation
+
+**PLL:**
+The PLL receives the reference clock (REF) and generates a faster clock signal. The multiplication factor used in this design is 8.
+
+**RISC-V Core:**
+The RVMYTH processor executes the assembly instructions stored in its instruction memory. It generates increasing and decreasing digital values.
+
+**DAC:**
+The DAC receives the 10-bit digital value from the RISC-V processor and converts it into a corresponding analog output voltage.
+
+**Signal Flow:**
+
+REF → PLL → clk → RISC-V Core → RV_TO_DAC[9:0] → DAC → OUT
+
+---
+
+## 3. RISC-V Assembly Instruction Analysis
+
+![Assembly Instructions](images/02-assembly-instructions.jpg)
+
+The assembly program contains three major sections:
+
+1. Initialization
+2. Rising loop
+3. Falling loop
+
+The initialization section sets the starting values of the registers.
+
+The rising loop increases the digital output value from 0 to 43.
+
+The falling loop decreases the digital output value from 43 to 1.
+
+The final BEQ instruction transfers execution back to the beginning of the rising loop.
+
+---
+
+## 4. Rising Loop Calculation
+
+The rising loop increases the output value from 0 to 43.
+
+![Rising Loop Calculation](images/03-rising-loop.jpg)
+
+---
+
+## 5. Falling Loop Calculation
+
+The falling loop decreases the output value from 43 to 1.
+
+![Falling Loop Calculation](images/04-falling-loop.jpg)
+
+---
+
+## 6. Branch Penalty Calculation
+
+The branch penalty is assumed to be two clock cycles for every taken branch, because the RVMYTH processor uses a 5-stage pipeline. When a branch (BNE) is taken, two following instructions may already have entered the pipeline.
+
+These instructions belong to the wrong execution path and must be flushed.
+
+Example:
+ADD  x1, x2, x3
+BNE  x1, x0, LOOP
+ADD  x4, x5, x6
+SUB  x7, x8, x9
+
+
+When the BNE condition is TRUE:
+- Two wrong-path instructions are flushed.
+- The PC redirects to the branch target (LOOP).
+- Two pipeline cycles are lost.
+```
+Branch cost:
+Taken branch     : 2 extra cycles
+Not-taken branch : 0 extra cycles
+```
+![Branch Cost Calculation](images/05-branch-cost.jpg)
+
+
+
+---
+
+## 7. Total Clock Cycle Calculation - Method 1
+
+
+
+In this method, we calculate the number of instructions executed in each loop and separately add the branch penalty (Instruction Count + Branch Penalty Method).
+
+![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+
+
+
+---
+## 7.1 Total Clock Cycle Calculation - Method 2
+
+Instead of calculating instruction cycles and branch penalties separately, the total clock cycles can be calculated by combining both costs.
+
+Calculation Principle
+Each loop iteration contains:
+- 3 instruction cycles (ADD/SUB, ADDI, BNE)
+- 2 additional cycles for a taken branch
+
+Note: The 5 cycles/iteration applies to a taken loop iteration because each iteration contains 3 instructions and the taken BNE adds a 2-cycle branch penalty. The final non-taken BNE is handled separately.
+  
+Therefore:
+```
+Taken iteration = 3 + 2 = 5 clock cycles
+
+Not-taken iteration = 3 clock cycles
+```
+![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+
+
+## 8. Reference Clock and PLL Clock Calculation
+
+![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+
+The first pass includes initialization, whereas the second pass starts directly from the rising loop.
+
+Therefore, the expected steady-state waveform period is approximately **14.910 µs**.
+
+
+---
+
+## 9. Final BEQ Instruction Analysis
+
+The final BEQ instruction is located at address 48.
+
+![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+
+Therefore, the BEQ jumps to address 16, corresponding to instruction 4 (the beginning of the rising loop).
+
+The initialization instructions are not executed again.
+
+This is why the first and second passes have different clock-cycle counts.
+
+---
+
+11. Pre-Synthesis Simulation
+
+Pre-synthesis is the simulation of RTL (Register Transfer Level) Verilog code before converting it into a gate-level netlist.
+
+It is used to verify the functional behavior of the design and check whether the RTL produces the expected outputs.
+
+The design is simulated using Icarus Verilog and the generated VCD file is inspected using GTKWave.
+
+Simulation Commands
+```
+git clone https://github.com/manili/VSDBabySoC.git
+
+cd VSDBabySoC
+```
+
+//iverilog command
+```
+iverilog -o output/pre_synth_sim/pre_synth_sim.out -DPRE_SYNTH_SIM \
+    -I src/include -I src/module \
+    src/module/testbench.v src/module/vsdbabysoc.v
+    
+cd output/pre_synth_sim
+ 
+./pre_synth_sim.out
+```
+
+//Open the generated waveform:
+```
+gtkwave output/pre_synth_sim/pre_synth_sim.vcd
+```
+Simulation Output
+
+![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+
+| Parameter | GTKWave Measurement | Final measurement
+|---|---:|---:|
+| First-pass period | 0.162 - 15.297 | 15.135 |
+| Steady-state period | 15.4393 - 30.207 | 14.714 |
+
+
+---
+
+## 12. Analytical vs Measured Comparison
+
+| Parameter | Analytical Prediction | GTKWave Measurement |
+|---|---:|---:|
+| First-pass period | 15.228 µs | 15.135 |
+| Steady-state period | 14.910 µs | 14.714 |
+
+![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+---
+
+## 13. Conclusion
+
+The theoretical DAC waveform period was calculated by analyzing the RISC-V assembly instructions, loop iterations and branch penalties. The first execution requires 430 clock cycles because of initialization, while subsequent executions require 421 clock cycles. The PLL-generated clock period is calculated as 35.41625 ns, giving a predicted steady-state period of approximately 14.910 µs. The analytical result is compared with the actual GTKWave measurement to understand the difference between theoretical and simulated waveform timing.
+
+---
+
+## 14. Project References
+
+- https://github.com/manili/VSDBabySoC
+- https://github.com/hemanthkumardm/SFAL-VSD-SoC-Journey/tree/main/12.%20VSDBabySoC%20Project
