@@ -1,4 +1,4 @@
-# VSDBabySoC – RISC-V DAC Output Analysis
+# VSDBabySoC - RISC-V Assembly code Analysis
 
 ## 1. Objective
 
