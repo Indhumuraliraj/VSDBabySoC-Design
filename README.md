@@ -26,7 +26,7 @@ VSDBabySoC is a mixed-signal System-on-Chip consisting of three major IP blocks:
 
 ### Block Diagram
 
-![VSDBabySoC Block Diagram](images/01-block-diagram.jpg)
+![VSDBabySoC Block Diagram](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/block%20diagram.jpeg)
 
 ### Working Explanation
 
@@ -47,7 +47,7 @@ REF → PLL → clk → RISC-V Core → RV_TO_DAC[9:0] → DAC → OUT
 
 ## 3. RISC-V Assembly Instruction Analysis
 
-![Assembly Instructions](images/02-assembly-instructions.jpg)
+![Assembly Instructions](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/instruction.jpeg)
 
 The assembly program contains three major sections:
 
@@ -69,7 +69,7 @@ The final BEQ instruction transfers execution back to the beginning of the risin
 
 The rising loop increases the output value from 0 to 43.
 
-![Rising Loop Calculation](images/03-rising-loop.jpg)
+![Rising Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/rising%20loop.jpeg)
 
 ---
 
@@ -77,7 +77,7 @@ The rising loop increases the output value from 0 to 43.
 
 The falling loop decreases the output value from 43 to 1.
 
-![Falling Loop Calculation](images/04-falling-loop.jpg)
+![Falling Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/falling%20loop.jpeg)
 
 ---
 
@@ -104,7 +104,7 @@ Taken branch     : 2 extra cycles
 Not-taken branch : 0 extra cycles
 ```
 
-| ![Branch Cost Calculation](images/05-branch-cost.jpg) | ![Branch Cost Calculation](images/05-branch-cost.jpg) |
+| ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/brandch%20cost%201.jpeg) | ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/branch%20cost%202.jpeg) |
 |:---:|:---:|
 
 
@@ -117,7 +117,7 @@ Not-taken branch : 0 extra cycles
 
 In this method, we calculate the number of instructions executed in each loop and separately add the branch penalty (Instruction Count + Branch Penalty Method).
 
-![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/total%20clock%20cycle%20-%20method%201.jpeg)
 
 
 
@@ -139,12 +139,12 @@ Taken iteration = 3 + 2 = 5 clock cycles
 
 Not-taken iteration = 3 clock cycles
 ```
-![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/total%20clock%20cycle%20-%20method%202.jpeg)
 
 
 ## 8. Reference Clock and PLL Clock Calculation
 
-![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/timing.jpeg)
 
 The first pass includes initialization, whereas the second pass starts directly from the rising loop.
 
@@ -157,7 +157,7 @@ Therefore, the expected steady-state waveform period is approximately **14.910 �
 
 The final BEQ instruction is located at address 48.
 
-![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/BEQ.jpeg)
 
 Therefore, the BEQ jumps to address 16, corresponding to instruction 4 (the beginning of the rising loop).
 
@@ -199,9 +199,9 @@ gtkwave output/pre_synth_sim/pre_synth_sim.vcd
 ```
 Simulation Output
 
-![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/ouput1.png)
 
-| **Rising loop-Starting** <br> ![image](https://github.com/Indhumuraliraj/7nm_finFET_workshop/blob/main/lab/DC_Analysis.png) | **Peak** <br> ![image](https://github.com/Indhumuraliraj/7nm_finFET_workshop/blob/main/lab/vref_temp.png)| **Falling loop-Ended** <br> ![image](https://github.com/Indhumuraliraj/7nm_finFET_workshop/blob/main/lab/vref_temp.png)|
+| **Rising loop-Starting** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/output2.png) | **Peak** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/output3.png)| **Falling loop-Ended** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/output4.png)|
 |:---:|:---:|:---:|
 
 Obsercation
@@ -220,13 +220,17 @@ Obsercation
 | First-pass period | 15.228 µs | 15.135 |
 | Steady-state period | 14.910 µs | 14.714 |
 
-![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/difference.jpeg)
 ---
 
 ## 13. Conclusion
 
-The theoretical DAC waveform period was calculated by analyzing the RISC-V assembly instructions, loop iterations and branch penalties. The first execution requires 430 clock cycles because of initialization, while subsequent executions require 421 clock cycles. The PLL-generated clock period is calculated as 35.41625 ns, giving a predicted steady-state period of approximately 14.910 µs. The analytical result is compared with the actual GTKWave measurement to understand the difference between theoretical and simulated waveform timing.
+The analytical predictions and GTKWave measurements show a close agreement for both the first-pass and steady-state periods.
+- First-pass period: The analytical value is 15.228 µs, while the measured value is 15.135 µs, giving a difference of 0.093 µs (0.61%).
+- Steady-state period: The analytical value is 14.910 µs, while the measured value is 14.714 µs, giving a difference of 0.196 µs (1.32%).
+The measured waveform closely follows the analytical prediction, with a small deviation in both cases. The steady-state period is shorter than the first-pass period, indicating that the processor reaches a consistent execution pattern after the initial pass. These minor differences may be due to clock-cycle alignment and waveform measurement precision.
 
+Overall, the analytical calculations are validated by the GTKWave measurements, with less than 1.5% error in both cases. This confirms that the predicted timing behaviour closely matches the actual simulated hardware behaviour.
 ---
 
 ## 14. Project References
