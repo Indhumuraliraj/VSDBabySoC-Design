@@ -103,7 +103,9 @@ Branch cost:
 Taken branch     : 2 extra cycles
 Not-taken branch : 0 extra cycles
 ```
-![Branch Cost Calculation](images/05-branch-cost.jpg)
+
+| ![Branch Cost Calculation](images/05-branch-cost.jpg) | ![Branch Cost Calculation](images/05-branch-cost.jpg) |
+|:---:|:---:|
 
 
 
@@ -165,7 +167,7 @@ This is why the first and second passes have different clock-cycle counts.
 
 ---
 
-11. Pre-Synthesis Simulation
+## 11. Pre-Synthesis Simulation
 
 Pre-synthesis is the simulation of RTL (Register Transfer Level) Verilog code before converting it into a gate-level netlist.
 
@@ -199,6 +201,10 @@ Simulation Output
 
 ![Complete Clock Cycle Calculation](images/06-clock-cycle-summary.jpg)
 
+| **Rising loop-Starting** <br> ![image](https://github.com/Indhumuraliraj/7nm_finFET_workshop/blob/main/lab/DC_Analysis.png) | **Peak** <br> ![image](https://github.com/Indhumuraliraj/7nm_finFET_workshop/blob/main/lab/vref_temp.png)| **Falling loop-Ended** <br> ![image](https://github.com/Indhumuraliraj/7nm_finFET_workshop/blob/main/lab/vref_temp.png)|
+|:---:|:---:|:---:|
+
+Obsercation
 | Parameter | GTKWave Measurement | Final measurement
 |---|---:|---:|
 | First-pass period | 0.162 - 15.297 | 15.135 |
