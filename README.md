@@ -231,7 +231,9 @@ The analytical predictions and GTKWave measurements show a close agreement for b
 The measured waveform closely follows the analytical prediction, with a small deviation in both cases. The steady-state period is shorter than the first-pass period, indicating that the processor reaches a consistent execution pattern after the initial pass. These minor differences may be due to clock-cycle alignment and waveform measurement precision.
 
 Overall, the analytical calculations are validated by the GTKWave measurements, with less than 1.5% error in both cases. This confirms that the predicted timing behaviour closely matches the actual simulated hardware behaviour.
+
 ---
+
 
 ## 14. Project References
 
