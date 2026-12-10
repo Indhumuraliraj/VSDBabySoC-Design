@@ -104,7 +104,7 @@ Taken branch     : 2 extra cycles
 Not-taken branch : 0 extra cycles
 ```
 
-| ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/brandch%20cost%201.jpeg) | ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/branch%20cost%202.jpeg) |
+| ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/branch%20cost%202.jpeg) | ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/brandch%20cost%201.jpeg) |
 |:---:|:---:|
 
 
