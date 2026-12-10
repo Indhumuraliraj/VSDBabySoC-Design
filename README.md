@@ -88,11 +88,12 @@ The branch penalty is assumed to be two clock cycles for every taken branch, bec
 These instructions belong to the wrong execution path and must be flushed.
 
 Example:
+```
 ADD  x1, x2, x3
 BNE  x1, x0, LOOP
 ADD  x4, x5, x6
 SUB  x7, x8, x9
-
+```
 
 When the BNE condition is TRUE:
 - Two wrong-path instructions are flushed.
