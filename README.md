@@ -30,6 +30,8 @@ The simulation waveform is opened in GTKWave to observe the internal and output 
 
 Yosys reads the RTL source files, performs synthesis and generates a standard-cell-mapped Verilog netlist.
 
+
+
 ### 2.2 Post-Synthesis Simulation
 
 The synthesized netlist is simulated using Icarus Verilog with the required standard-cell and peripheral models.
@@ -57,7 +59,7 @@ After reset and initialisation, the signals are compared at the specified checkp
 
 ### 3.1 Simulated Output
 
-| Pre-Synthesis RTL Simulation | Post-Synthesis GLS |
+| Pre-Synthesis RTL Simulation | Post-Synthesis GLS  Simulation |
 |:---:|:---:|
 | ![Pre-Synthesis Waveform](images/pre_synth_waveform.png) | ![Post-Synthesis Waveform](images/post_synth_waveform.png) |
 
@@ -67,8 +69,8 @@ After reset and initialisation, the signals are compared at the specified checkp
 
 | Signal | Pre-Synthesis RTL | Post-Synthesis GLS | Comparison |
 |---|---|---|---|
-| `RV_TO_DAC[9:0]` | Actual value | Actual value | Match / Not match |
-| `OUT` | Actual value | Actual value | Match / Not match |
+| `RV_TO_DAC[9:0]` | 36 | 36 | Match  |
+| `OUT` | 0.03519 | 0.03519 | Match  |
 
 ### 3.3 Result
 
@@ -108,11 +110,7 @@ set_units -time ns
 create_clock -name clk -period 10 [get_pins {pll/CLK}]
 ```
 
-Check the file:
 
-```bash
-cat src/sdc/vsdbabysoc_reference.sdc
-```
 
 ### 4.2 PVT Corner Reference Script
 
@@ -126,69 +124,23 @@ nano src/script/PVT_13_corner_reference.sh
 
 ### 4.3 Run All 13 Reference Corners
 
-Create:
-
-```bash
-nano src/script/run_reference.sh
-```
-
-**Script:**
-
-```bash
-#!/bin/bash
-
-set -e
-
-cd ~/Desktop/VSDBabySoC
-
-export SDC_FILE="./src/sdc/reference.sdc"
-export REPORT_DIR="./reports/reference"
-
-mkdir -p "$REPORT_DIR"
-
-for lib in src/lib/sky130_fd_sc_hd__*.lib
-do
-    corner=$(basename "$lib" .lib)
-    corner=${corner#sky130_fd_sc_hd__}
-
-    echo "=================================="
-    echo "Running reference STA: $corner"
-    echo "=================================="
-
-    export CORNER="$corner"
-
-    sta -no_init -exit src/script/run_sta.tcl \
-        > "$REPORT_DIR/${corner}.txt" 2>&1
-done
-
-echo "Reference STA completed."
-```
 
 Make the script executable:
 
 ```bash
-chmod +x src/script/run_reference.sh
+chmod +x /script/PVT_13_corner_reference.sh
 ```
 
 Run the reference STA:
 
 ```bash
-./src/script/run_reference.sh
+./script/PVT_13_corner_reference.sh
 ```
 
-Check the generated reports:
+output:
+![image]()
 
-```bash
-ls reports/reference/
-```
 
-Inspect the focus corner:
-
-```bash
-cat reports/reference/ff_n40C_1v76.txt
-```
-
-If your installed OpenSTA build rejects any Tcl command, check its exact supported syntax using `sta` and `help report_wns`, `help report_tns`, or `help report_worst_slack`. Do not silently omit timing reports.
 
 ### 4.4 Reference Results Table
 
@@ -267,7 +219,7 @@ set_clock_uncertainty -hold 0.05 [get_clocks clk]
 Check the file:
 
 ```bash
-cat src/sdc/custom.sdc
+cat src/sdc/vsdbabysoc_custom.sdc
 ```
 
 ### 6.4 Run Custom STA
@@ -277,64 +229,25 @@ You can reuse the same Tcl script. Only the SDC and output directory change.
 Create:
 
 ```bash
-nano src/script/run_custom.sh
+nano script/PVT_13_corner_custom.sh
 ```
 
 **Script:**
 
-```bash
-#!/bin/bash
-
-set -e
-
-cd ~/Desktop/VSDBabySoC
-
-export SDC_FILE="./src/sdc/custom.sdc"
-export REPORT_DIR="./reports/custom"
-
-mkdir -p "$REPORT_DIR"
-
-for lib in src/lib/sky130_fd_sc_hd__*.lib
-do
-    corner=$(basename "$lib" .lib)
-    corner=${corner#sky130_fd_sc_hd__}
-
-    echo "=================================="
-    echo "Running custom STA: $corner"
-    echo "=================================="
-
-    export CORNER="$corner"
-
-    sta -no_init -exit src/script/run_sta.tcl \
-        > "$REPORT_DIR/${corner}.txt" 2>&1
-done
-
-echo "Custom STA completed."
-```
-
 Make the script executable:
 
 ```bash
-chmod +x src/script/run_custom.sh
+chmod +x script/PVT_13_corner_custom.sh
 ```
 
 Run the custom STA:
 
 ```bash
-./src/script/run_custom.sh
+./script/PVT_13_corner_custom.sh
 ```
 
-Check the generated reports:
-
-```bash
-ls reports/custom/
-```
-
-Inspect the focus corner:
-
-```bash
-cat reports/custom/ff_n40C_1v76.txt
-```
+output:
+![image]()
 
 ### 6.5 Custom Results Table
 
