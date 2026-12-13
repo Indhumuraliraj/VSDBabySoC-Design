@@ -26,7 +26,7 @@ VSDBabySoC is a mixed-signal System-on-Chip consisting of three major IP blocks:
 
 ### Block Diagram
 
-![VSDBabySoC Block Diagram](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/block%20diagram.jpeg)
+![VSDBabySoC Block Diagram](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/block%20diagram.jpeg)
 
 ### Working Explanation
 
@@ -47,7 +47,7 @@ REF → PLL → clk → RISC-V Core → RV_TO_DAC[9:0] → DAC → OUT
 
 ## 3. RISC-V Assembly Instruction Analysis
 
-![Assembly Instructions](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/instruction.jpeg)
+![Assembly Instructions](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/instruction.jpeg)
 
 The assembly program contains three major sections:
 
@@ -69,7 +69,7 @@ The final BEQ instruction transfers execution back to the beginning of the risin
 
 The rising loop increases the output value from 0 to 43.
 
-![Rising Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/rising%20loop.jpeg)
+![Rising Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/rising%20loop.jpeg)
 
 ---
 
@@ -77,7 +77,7 @@ The rising loop increases the output value from 0 to 43.
 
 The falling loop decreases the output value from 43 to 1.
 
-![Falling Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/falling%20loop.jpeg)
+![Falling Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/falling%20loop.jpeg)
 
 ---
 
@@ -105,7 +105,7 @@ Taken branch     : 2 extra cycles
 Not-taken branch : 0 extra cycles
 ```
 
-| ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/branch%20cost%202.jpeg) | ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/brandch%20cost%201.jpeg) |
+| ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch%20cost%202.jpeg) | ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/brandch%20cost%201.jpeg) |
 |:---:|:---:|
 
 
@@ -118,7 +118,7 @@ Not-taken branch : 0 extra cycles
 
 In this method, we calculate the number of instructions executed in each loop and separately add the branch penalty (Instruction Count + Branch Penalty Method).
 
-![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/total%20clock%20cycle%20-%20method%201.jpeg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/total%20clock%20cycle%20-%20method%201.jpeg)
 
 
 
@@ -140,12 +140,12 @@ Taken iteration = 3 + 2 = 5 clock cycles
 
 Not-taken iteration = 3 clock cycles
 ```
-![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/total%20clock%20cycle%20-%20method%202.jpeg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/total%20clock%20cycle%20-%20method%202.jpeg)
 
 
 ## 8. Reference Clock and PLL Clock Calculation
 
-![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/timing.jpeg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/timing.jpeg)
 
 The first pass includes initialization, whereas the second pass starts directly from the rising loop.
 
@@ -158,7 +158,7 @@ Therefore, the expected steady-state waveform period is approximately **14.910 �
 
 The final BEQ instruction is located at address 48.
 
-![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/BEQ.jpeg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/BEQ.jpeg)
 
 Therefore, the BEQ jumps to address 16, corresponding to instruction 4 (the beginning of the rising loop).
 
@@ -187,7 +187,7 @@ cd VSDBabySoC
 ```
 iverilog -o output/pre_synth_sim/pre_synth_sim.out -DPRE_SYNTH_SIM \
     -I src/include -I src/module \
-    src/module/testbench.v src/module/vsdbabysoc.v
+    src/module/testbench.v 
     
 cd output/pre_synth_sim
  
@@ -200,9 +200,9 @@ gtkwave output/pre_synth_sim/pre_synth_sim.vcd
 ```
 Simulation Output
 
-![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/ouput1.png)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/ouput1.png)
 
-| **Rising loop-Starting** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/output2.png) | **Peak** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/output3.png)| **Falling loop-Ended** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/output4.png)|
+| **Rising loop-Starting** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/output2.png) | **Peak** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/output3.png)| **Falling loop-Ended** <br> ![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/output4.png)|
 |:---:|:---:|:---:|
 
 Obsercation
@@ -221,7 +221,8 @@ Obsercation
 | First-pass period | 15.228 µs | 15.135 |
 | Steady-state period | 14.910 µs | 14.714 |
 
-![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Images/difference.jpeg)
+![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/difference.jpeg)
+
 ---
 
 ## 13. Conclusion
