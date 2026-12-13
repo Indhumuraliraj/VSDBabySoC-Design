@@ -1,0 +1,90 @@
+OpenSTA 3.2.0 97072f9b0b Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+======================================
+CORNER: sky130_fd_sc_hd__ss_100C_1v60
+SDC: REFERENCE
+CLOCK PERIOD: 10 ns
+======================================
+Warning: There are 7 input ports missing set_input_delay.
+  ENb_CP
+  ENb_VCO
+  REF
+  VCO_IN
+  VREFH
+  VREFL
+  reset
+Warning: There is 1 output port missing set_output_delay.
+  OUT
+Warning: There are 2 unconstrained endpoints.
+  OUT
+  core/_9178_/D
+WORST SETUP PATH
+Startpoint: core/_9175_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: core/_8540_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ core/_9175_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   512    1.2605   18.1597   13.4738   13.4738 ^ core/_9175_/Q (sky130_fd_sc_hd__dfxtp_1)
+                   18.1597    0.0000   13.4738 ^ core/_6573_/B1 (sky130_fd_sc_hd__a21oi_1)
+     1    0.0016    1.9651    1.2540   14.7278 v core/_6573_/Y (sky130_fd_sc_hd__a21oi_1)
+                    1.9651    0.0000   14.7278 v core/_8540_/D (sky130_fd_sc_hd__dfxtp_1)
+                                       14.7278   data arrival time
+
+                    0.0000   10.0000   10.0000   clock clk (rise edge)
+                              0.0000   10.0000   clock network delay (ideal)
+                              0.0000   10.0000   clock reconvergence pessimism
+                                       10.0000 ^ core/_8540_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -1.0764    8.9236   library setup time
+                                        8.9236   data required time
+-------------------------------------------------------------------------------------
+                                        8.9236   data required time
+                                      -14.7278   data arrival time
+-------------------------------------------------------------------------------------
+                                       -5.8042   slack (VIOLATED)
+
+
+WORST HOLD PATH
+Startpoint: core/_9167_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: core/_8135_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ core/_9167_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     1    0.0016    0.0406    0.5312    0.5312 v core/_9167_/Q (sky130_fd_sc_hd__dfxtp_1)
+                    0.0406    0.0000    0.5312 v core/_8135_/D (sky130_fd_sc_hd__dfxtp_1)
+                                        0.5312   data arrival time
+
+                    0.0000    0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                              0.0000    0.0000   clock reconvergence pessimism
+                                        0.0000 ^ core/_8135_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -0.1108   -0.1108   library hold time
+                                       -0.1108   data required time
+-------------------------------------------------------------------------------------
+                                       -0.1108   data required time
+                                       -0.5312   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.6420   slack (MET)
+
+
+WORST SETUP SLACK
+worst slack max -5.8042
+WORST HOLD SLACK
+worst slack min 0.6420
+WNS
+wns max -5.8042
+TNS
+tns max -4376.8208

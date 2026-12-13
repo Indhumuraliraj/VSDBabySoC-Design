@@ -1,0 +1,106 @@
+OpenSTA 3.2.0 97072f9b0b Copyright (c) 2026, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+======================================
+CORNER: sky130_fd_sc_hd__ss_100C_1v40
+SDC: CUSTOM
+CLOCK PERIOD: 10.25 ns
+SETUP UNCERTAINTY: 0.40 ns
+HOLD UNCERTAINTY: 0.05 ns
+======================================
+Warning: There are 7 input ports missing set_input_delay.
+  ENb_CP
+  ENb_VCO
+  REF
+  VCO_IN
+  VREFH
+  VREFL
+  reset
+Warning: There is 1 output port missing set_output_delay.
+  OUT
+Warning: There are 2 unconstrained endpoints.
+  OUT
+  core/_9178_/D
+WORST SETUP PATH
+Startpoint: core/_9060_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: core/_9135_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ core/_9060_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     2    0.0034    0.0731    0.7725    0.7725 v core/_9060_/Q (sky130_fd_sc_hd__dfxtp_1)
+                    0.0731    0.0000    0.7725 v core/_4020_/A (sky130_fd_sc_hd__or4_1)
+    46    0.1013    1.3681    3.1277    3.9002 v core/_4020_/X (sky130_fd_sc_hd__or4_1)
+                    1.3681    0.0000    3.9002 v core/_4021_/A (sky130_fd_sc_hd__clkinv_1)
+    19    0.0703    0.9224    1.2824    5.1827 ^ core/_4021_/Y (sky130_fd_sc_hd__clkinv_1)
+                    0.9224    0.0000    5.1827 ^ core/_4163_/A2 (sky130_fd_sc_hd__a31oi_1)
+     8    0.0165    0.6079    0.9296    6.1122 v core/_4163_/Y (sky130_fd_sc_hd__a31oi_1)
+                    0.6079    0.0000    6.1122 v core/_4168_/D1 (sky130_fd_sc_hd__a2111oi_0)
+    38    0.0885   15.0674   12.0133   18.1255 ^ core/_4168_/Y (sky130_fd_sc_hd__a2111oi_0)
+                   15.0674    0.0000   18.1255 ^ core/_4211_/C1 (sky130_fd_sc_hd__a221oi_1)
+     1    0.0014    2.1431    2.2822   20.4077 v core/_4211_/Y (sky130_fd_sc_hd__a221oi_1)
+                    2.1431    0.0000   20.4077 v core/_4212_/C (sky130_fd_sc_hd__and3_1)
+     1    0.0021    0.1092    1.5755   21.9832 v core/_4212_/X (sky130_fd_sc_hd__and3_1)
+                    0.1092    0.0000   21.9832 v core/_4213_/B1 (sky130_fd_sc_hd__a21oi_1)
+     1    0.0015    0.3919    0.2209   22.2041 ^ core/_4213_/Y (sky130_fd_sc_hd__a21oi_1)
+                    0.3919    0.0000   22.2041 ^ core/_9135_/D (sky130_fd_sc_hd__dfxtp_1)
+                                       22.2041   data arrival time
+
+                    0.0000   10.2500   10.2500   clock clk (rise edge)
+                              0.0000   10.2500   clock network delay (ideal)
+                             -0.4000    9.8500   clock uncertainty
+                              0.0000    9.8500   clock reconvergence pessimism
+                                        9.8500 ^ core/_9135_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -0.3076    9.5424   library setup time
+                                        9.5424   data required time
+-------------------------------------------------------------------------------------
+                                        9.5424   data required time
+                                      -22.2041   data arrival time
+-------------------------------------------------------------------------------------
+                                      -12.6617   slack (VIOLATED)
+
+
+WORST HOLD PATH
+Startpoint: core/_9167_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: core/_8135_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                    0.0000    0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                    0.0000    0.0000    0.0000 ^ core/_9167_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     1    0.0015    0.0534    0.7516    0.7516 v core/_9167_/Q (sky130_fd_sc_hd__dfxtp_1)
+                    0.0534    0.0000    0.7516 v core/_8135_/D (sky130_fd_sc_hd__dfxtp_1)
+                                        0.7516   data arrival time
+
+                    0.0000    0.0000    0.0000   clock clk (rise edge)
+                              0.0000    0.0000   clock network delay (ideal)
+                              0.0500    0.0500   clock uncertainty
+                              0.0000    0.0500   clock reconvergence pessimism
+                                        0.0500 ^ core/_8135_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -0.1537   -0.1037   library hold time
+                                       -0.1037   data required time
+-------------------------------------------------------------------------------------
+                                       -0.1037   data required time
+                                       -0.7516   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.8553   slack (MET)
+
+
+WORST SETUP SLACK
+worst slack max -12.6617
+WORST HOLD SLACK
+worst slack min 0.8553
+WNS
+wns max -12.6617
+TNS
+tns max -10537.0010
