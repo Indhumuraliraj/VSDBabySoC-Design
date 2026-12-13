@@ -69,7 +69,7 @@ The final BEQ instruction transfers execution back to the beginning of the risin
 
 The rising loop increases the output value from 0 to 43.
 
-![Rising Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/rising%20loop.jpeg)
+![Rising Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/rising_loop.jpg)
 
 ---
 
@@ -105,7 +105,7 @@ Taken branch     : 2 extra cycles
 Not-taken branch : 0 extra cycles
 ```
 
-| ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch%20cost%202.jpeg) | ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/brandch%20cost%201.jpeg) |
+| ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_2.jpg) | ![Branch Cost Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_1.jpg) |
 |:---:|:---:|
 
 
