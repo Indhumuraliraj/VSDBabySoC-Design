@@ -1,10 +1,4 @@
-# TASK 19: Analytical vs Measured Waveform Period (VSDBabySoC)
-
-**Topic:** Analysis | **Platform:** VSDBabySoC (PLL + RVMYTH RISC-V core + DAC) | **Tools:** Icarus Verilog, GTKWave
-
-> **Result in one line:** the analytical steady-state period of **14.910 µs** (421 clocks × 35.416 ns) matches the GTKWave measurement of **14.910 µs** exactly, both zero-to-zero and peak-to-peak.
-
----
+# VSDBabySoC - Analytical vs Measured Waveform Period 
 
 ## Table of Contents
 
@@ -16,10 +10,8 @@
 6. [Step 4: Think and Answer, BEQ Target and Pass 1 vs Pass 2](#step-4-think-and-answer-beq-target-and-pass-1-vs-pass-2)
 7. [Step 5: Think Further, Peak-to-Peak Measurement](#step-5-think-further-peak-to-peak-measurement)
 8. [Analytical vs Measured Comparison](#analytical-vs-measured-comparison)
-9. [Corrections Made After Review](#corrections-made-after-review)
-10. [Code and Files](#code-and-files)
-11. [Conclusion](#conclusion)
-12. [References](#references)
+9. [Conclusion](#conclusion)
+10. [References](#references)
 
 ---
 
@@ -40,6 +32,8 @@ The task covers:
 
 VSDBabySoC is a mixed-signal SoC made of three IP blocks:
 
+![VSDBabySoC Block Diagram](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/block%20diagram.jpeg?raw=true)
+
 | Block | Role |
 |---|---|
 | **PLL** | Takes the reference clock `REF` and generates the faster core clock `CLK` (multiplication factor 8). |
@@ -47,8 +41,6 @@ VSDBabySoC is a mixed-signal SoC made of three IP blocks:
 | **DAC** | Converts `RV_TO_DAC[9:0]` into the analog output `OUT`. |
 
 **Signal flow:** `REF → PLL → CLK → RISC-V Core → RV_TO_DAC[9:0] → DAC → OUT`
-
-![VSDBabySoC Block Diagram](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/block%20diagram.jpeg?raw=true)
 
 ---
 
@@ -239,31 +231,6 @@ Corrected first pass = (N × 25 ns) + ((430 − N) × 35.416 ns)
 ```
 
 With this correction the analytical first-pass value matches the measured 15.177 µs.
-
----
-
-## Corrections Made After Review
-
-| # | Review point | What was done |
-|---|---|---|
-| 1 | The second measurement started at 15.4393 µs, which is not the same point as the first (15.298 µs). | Re-measured between two identical points: `RV_TO_DAC = 0` at 15.298 µs and 30.208 µs, giving 14.910 µs. |
-| 2 | Arithmetic slip (30.207 − 15.4393 = 14.768, not 14.714). | The wrong reference point was removed. The period is now taken between identical points only. |
-| 3 | Conclusion said "<0.2% error in both cases" but the table said otherwise. | Conclusion rewritten to match the table. Steady state has ~0% error, and the first-pass difference is explained. |
-| 4 | First pass: measure from reset release to the first return to 0, and explain why it is shorter than 430 × 35.416 ns. | Measured 0.120 µs → 15.297 µs = 15.177 µs. Explained by the first N clocks at 25 ns before the PLL updates. |
-| 5 | Remove "clock-cycle alignment and measurement precision". | Removed. The causes are points 1-4 above. |
-| 6 | Think further: peak-to-peak. | Peak-to-peak at `RV_TO_DAC = 946` also gives 14.910136 µs. |
-
----
-
-## Code and Files
-
-| Item | Location |
-|---|---|
-| Verilog sources (`vsdbabysoc.v`, `rvmyth.v`, `avsdpll.v`, `avsddac.v`, `clk_gate.v`) | [manili/VSDBabySoC `src/module`](https://github.com/manili/VSDBabySoC/tree/main/src/module) |
-| Testbench (`testbench.v`) | `src/module/testbench.v` in the VSDBabySoC repository |
-| Simulation commands | [Step 1](#step-1-baseline-simulation) of this README |
-| Hand-drawn diagrams and calculations | `Task - 1/Images/` in this repository |
-| GTKWave snapshots | `Task - 1/Images/` in this repository |
 
 ---
 
