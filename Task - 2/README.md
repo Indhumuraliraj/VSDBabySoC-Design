@@ -81,6 +81,8 @@ output/post_synth_sim/
 └── post_synth.log        --> synthesis log
 ```
 
+---
+
 ### 3.2 Post-synthesis simulation (Icarus Verilog)
 
 **Compile** (`-DFUNCTIONAL` + `UNIT_DELAY=#1` give every gate a 1 ns delay):
@@ -111,7 +113,7 @@ gtkwave post_synth_sim.vcd
 ```
 
 ![Post-synthesis simulation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_sim.png)
-
+---
 ### 3.3 Compare pre-synthesis RTL vs post-synthesis GLS at 58.77 µs
 
 Both VCDs are opened in GTKWave and the cursor is placed at **58.77 µs**.
@@ -128,6 +130,7 @@ Both VCDs are opened in GTKWave and the cursor is placed at **58.77 µs**.
 | `OUT` | 0.03519 | 0.03519 | ✅ Match |
 
 The synthesized netlist preserves the RTL behaviour at the checkpoint.
+---
 
 ### 3.4 Start-up difference between RTL and GLS (X values and reset)
 
@@ -152,7 +155,7 @@ After this start-up window the two runs agree, as shown at 58.77 µs.
 
 | RTL: first defined at 0.1625 µs | GLS: first defined at 0.1635 µs |
 |:---:|:---:|
-| ![RTL start-up](http://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/pre_synth_sim-x.png) | ![GLS start-up](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_sim-x.png) |
+| ![GLS start-up](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/pre_synth_sim-x.png) | ![GLS start-up](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_sim-x.png) |
 
 ---
 
@@ -253,7 +256,7 @@ chmod +x script/PVT_13_corner_custom.sh
 | ss_n40C_1v76 | -6.4154 | 0.4538 | -6.4154 | -4512.7661 |
 
 The SDC was applied exactly: setup slack moved by **−0.15 ns** (+0.25 ns period, −0.40 ns uncertainty) and hold slack by **−0.05 ns** at every corner.
-
+---
 ### 6.5 Graphs (reference and custom on the same plot)
 
 | Worst Setup Slack | Worst Hold Slack |
@@ -279,7 +282,7 @@ report_checks -path_delay min -fields {slew cap input_pins fanout} -digits 4
 
 The path starts at a launching flip-flop whose output drives a fanout of **512**, passes through the combinational cells and ends at the capturing sequential element.
 
-**Hand-drawn worst setup path** (startpoint, cells, endpoint, delays marked):
+### 7.1.1 **Hand-drawn worst setup path** (startpoint, cells, endpoint, delays marked):
 
 ![Hand-drawn worst setup path](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/worst%20setup%20path.jpeg)
 
@@ -289,7 +292,7 @@ The path starts at a launching flip-flop whose output drives a fanout of **512**
 
 The minimum-delay path is checked to see whether data reaches the capturing flip-flop late enough to satisfy hold: hold slack = **+0.1743 ns**, so hold is met.
 
-**Hand-drawn worst hold path:**
+### 7.2.1 **Hand-drawn worst hold path:**
 
 ![Hand-drawn worst hold path](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/worst%20hold%20path.jpeg)
 
@@ -347,3 +350,4 @@ The largest-delay cell on the worst setup path is the launching reset flip-flop,
 - Day 19 multi-corner STA script reference: <https://github.com/arunkpv/vsd-hdp/blob/main/docs/Day_19.md>
 - open_pdks (source of the sky130 Liberty files, not stored in this repo): <https://github.com/RTimothyEdwards/open_pdks>
 - skywater-pdk-libs-sky130_fd_sc_hd: <https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd>
+---
