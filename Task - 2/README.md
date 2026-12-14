@@ -45,7 +45,7 @@ Perform Gate-Level Simulation (GLS) and Multi-Corner Static Timing Analysis (STA
 
 ## 2. Hand-Drawn Block Diagram of the GLS + STA Flow
 
-![Hand-drawn GLS + STA flow](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/hand_drawn_flow.jpeg)
+![Hand-drawn GLS + STA flow](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/flow%20diagram.jpeg)
 
 ---
 
