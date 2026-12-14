@@ -32,7 +32,7 @@ Yosys reads the RTL source files, performs synthesis and generates a standard-ce
 
 ### 2.1 Synthesis Using Yosys
 
-Create the synthesis script: [synth.ys](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/src/script/post_synth.ys)
+Create the synthesis script: [post_synth.ys](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/src/script/post_synth.ys)
 
 Run the script:
 
@@ -124,7 +124,7 @@ Create:
 nano src/script/PVT_13_corner_reference.sh
 ```
 
-**Script link:** Add the corresponding script link here.
+Create the Reference STA script: [PVT_13_corner_reference.sh](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/src/script/PVT_13_corner_reference.sh)
 
 ### 4.3 Run All 13 Reference Corners
 
@@ -227,7 +227,7 @@ Create:
 nano script/PVT_13_corner_custom.sh
 ```
 
-**Script:**
+Create the custom STA script: [PVT_13_corner_custom.sh](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/src/script/PVT_13_corner_custom.sh)
 
 Make the script executable:
 
