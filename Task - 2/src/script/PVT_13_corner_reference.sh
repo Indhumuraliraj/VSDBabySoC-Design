@@ -2,6 +2,13 @@
 
 mkdir -p sta_output/reference
 
+# SKY130 PDK Liberty Library Root
+LIB_ROOT="/home/indhu/.ciel/ciel/sky130/versions/90e033ba34bd5ee3091c8ea0d61c04c5f038fd74/sky130A/libs.ref/sky130_fd_sc_hd/lib"
+
+# Custom PLL and DAC libraries
+PLL_LIB="./lib/avsdpll.lib"
+DAC_LIB="./lib/avsddac.lib"
+
 corners=(
 "sky130_fd_sc_hd__tt_025C_1v80.lib"
 "sky130_fd_sc_hd__ff_100C_1v65.lib"
@@ -28,23 +35,23 @@ do
     echo "======================================"
 
     # Check whether the library exists
-    if [ ! -f "./lib/$lib" ]; then
-        echo "ERROR: Missing library ./lib/$lib"
+    if [ ! -f "$LIB_ROOT/$lib" ]; then
+        echo "ERROR: Missing library $LIB_ROOT/$lib"
         continue
     fi
 
     # Generate OpenSTA Tcl script
     cat > /tmp/reference_sta.tcl <<EOF
 
-read_liberty ./lib/$lib
-read_liberty ./lib/avsdpll.lib
-read_liberty ./lib/avsddac.lib
+read_liberty $LIB_ROOT/$lib
+read_liberty $PLL_LIB
+read_liberty $DAC_LIB
 
 read_verilog ../output/post_synth_sim/vsdbabysoc.synth.v
 
 link_design vsdbabysoc
 
-read_sdc ./sdc/vsdbabysoc_reference.sdc
+read_sdc ./sdc/vsdbabysoc_synthesis.sdc
 
 puts "======================================"
 puts "CORNER: $name"
