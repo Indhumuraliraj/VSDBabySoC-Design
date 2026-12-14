@@ -113,6 +113,7 @@ gtkwave post_synth_sim.vcd
 ```
 
 ![Post-synthesis simulation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_sim.png)
+
 ---
 ### 3.3 Compare pre-synthesis RTL vs post-synthesis GLS at 58.77 µs
 
@@ -130,6 +131,8 @@ Both VCDs are opened in GTKWave and the cursor is placed at **58.77 µs**.
 | `OUT` | 0.03519 | 0.03519 | ✅ Match |
 
 The synthesized netlist preserves the RTL behaviour at the checkpoint.
+
+
 ---
 
 ### 3.4 Start-up difference between RTL and GLS (X values and reset)
