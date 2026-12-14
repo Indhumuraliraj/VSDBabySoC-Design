@@ -5,17 +5,16 @@
 1. [Objective](#objective)
 2. [VSDBabySoC Architecture (Hand-drawn Block Diagram)](#vsdbabysoc-architecture-hand-drawn-block-diagram)
 3. [Step 1: Baseline Simulation](#step-1-baseline-simulation)
-4. [Step 2: Task, Computing Clock Cycles from the Assembly](#step-2-task-computing-clock-cycles-from-the-assembly)
-5. [Step 3: Prediction by Hand (Before Simulating)](#step-3-prediction-by-hand-before-simulating)
-6. [Step 4: Think and Answer, BEQ Target and Pass 1 vs Pass 2](#step-4-think-and-answer-beq-target-and-pass-1-vs-pass-2)
-7. [Step 5: Think Further, Peak-to-Peak Measurement](#step-5-think-further-peak-to-peak-measurement)
-8. [Analytical vs Measured Comparison](#analytical-vs-measured-comparison)
-9. [Conclusion](#conclusion)
-10. [References](#references)
+4. [Step 2 & Step 3: Computing Clock Cycles from the Assembly & Prediction by Hand](#step-2-&-step-3-computing-clock-cycles-from-the-assembly-&-prediction-by-hand)
+5. [Step 4: Think and Answer, BEQ Target and Pass 1 vs Pass 2](#step-4-think-and-answer-beq-target-and-pass-1-vs-pass-2)
+6. [Step 5: Think Further, Peak-to-Peak Measurement](#step-5-think-further-peak-to-peak-measurement)
+7. [Analytical vs Measured Comparison](#analytical-vs-measured-comparison)
+8. [Conclusion](#conclusion)
+9. [References](#references)
 
 ---
 
-## Objective
+## 1. Objective
 
 Calculate, from the RISC-V assembly program alone, the number of clock cycles needed for one full rise-and-fall of the DAC output, convert it to time using the PLL clock period, and then verify it against the waveform measured in GTKWave.
 
@@ -28,7 +27,7 @@ The task covers:
 
 ---
 
-## VSDBabySoC Architecture (Hand-drawn Block Diagram)
+## 2. VSDBabySoC Architecture (Hand-drawn Block Diagram)
 
 VSDBabySoC is a mixed-signal SoC made of three IP blocks:
 
@@ -44,7 +43,7 @@ VSDBabySoC is a mixed-signal SoC made of three IP blocks:
 
 ---
 
-## Step 1: Baseline Simulation
+## 3. Step 1: Baseline Simulation
 
 **Goal:** run the VSDBabySoC pre-synthesis simulation and capture `REF`, `CLK`, `reset`, `RV_TO_DAC[9:0]` and `OUT`.
 
@@ -83,52 +82,18 @@ Full simulation output:
 
 ---
 
-## Step 2: Task, Computing Clock Cycles from the Assembly
+## 4. Step 2 & Step 3: Computing Clock Cycles from the Assembly & Prediction by Hand
+
+![Assembly Instructions](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/instruction.jpeg?raw=true)
 
 The assembly program has three sections:
 
 1. **Initialization:** sets the starting register values.
 2. **Rising loop:** increases the output value from 0 to 43.
 3. **Falling loop:** decreases the output value from 43 to 1.
+4. ** Final BEQ:** instruction sends execution back to the start of the rising loop.
 
-A final **BEQ** instruction sends execution back to the start of the rising loop.
-
-![Assembly Instructions](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/instruction.jpeg?raw=true)
-
-### 2.1 Reference clock and PLL clock
-
-The reference clock period is `(100 + 41.665) × 2 = 283.33 ns`. The PLL multiplies the reference by 8, so the core clock period is:
-
-```
-CLK period = 283.33 ns / 8 = 35.416 ns
-```
-
-![Timing calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/timing.jpeg?raw=true)
-
-### 2.2 Branch penalty
-
-RVMYTH uses a 5-stage pipeline. When a branch is **taken**, two wrong-path instructions are already in the pipeline and must be flushed.
-
-```
-Taken branch     : 2 extra cycles
-Not-taken branch : 0 extra cycles
-```
-
-| ![Branch cost 2](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_2.jpg?raw=true) | ![Branch cost 1](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_1.jpg?raw=true) |
-|:---:|:---:|
-
-### 2.3 Cycles per loop iteration
-
-Each loop iteration has 3 instructions (ADD/SUB, ADDI, BNE):
-
-```
-Taken iteration     = 3 + 2 = 5 clock cycles
-Not-taken iteration = 3 clock cycles   (final iteration of each loop)
-```
-
----
-
-## Step 3: Prediction by Hand (Before Simulating)
+### Prediction by Hand
 
 The full hand calculation (instructions per loop, iterations, extra instructions, branch cost) was done on paper **before** running the simulation.
 
@@ -140,6 +105,27 @@ The full hand calculation (instructions per loop, iterations, extra instructions
 
 ![Falling Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/falling%20loop.jpeg?raw=true)
 
+### Cycles per loop iteration
+
+Each loop iteration has 3 instructions (ADD/SUB, ADDI, BNE):
+
+```
+Taken iteration     = 3 + 2 = 5 clock cycles
+Not-taken iteration = 3 clock cycles   (final iteration of each loop)
+```
+
+###  Branch penalty
+
+RVMYTH uses a 5-stage pipeline. When a branch is **taken**, two wrong-path instructions are already in the pipeline and must be flushed.
+
+```
+Taken branch     : 2 extra cycles
+Not-taken branch : 0 extra cycles
+```
+
+| ![Branch cost 2](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_2.jpg?raw=true) | ![Branch cost 1](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_1.jpg?raw=true) |
+|:---:|:---:|
+
 ### Total clock cycles: Method 1 (instruction count + branch penalty)
 
 ![Total cycles, method 1](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/total%20clock%20cycle%20-%20method%201.jpeg?raw=true)
@@ -147,6 +133,19 @@ The full hand calculation (instructions per loop, iterations, extra instructions
 ### Total clock cycles: Method 2 (combined cost per iteration)
 
 ![Total cycles, method 2](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/total%20clock%20cycle%20-%20method%202.jpeg?raw=true)
+
+
+### Reference clock and PLL clock
+
+The reference clock period is `(100 + 41.665) × 2 = 283.33 ns`. The PLL multiplies the reference by 8, so the core clock period is:
+
+```
+CLK period = 283.33 ns / 8 = 35.416 ns
+```
+
+![Timing calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/timing.jpeg?raw=true)
+
+
 
 ### Predicted results
 
@@ -159,7 +158,7 @@ The first pass is longer because it includes the initialization instructions. Th
 
 ---
 
-## Step 4: Think and Answer, BEQ Target and Pass 1 vs Pass 2
+## 5. Step 4: Think and Answer, BEQ Target and Pass 1 vs Pass 2
 
 **Where does the final BEQ jump back to?**
 The final BEQ is at address 48. It jumps to **address 16**, which is instruction 4, the beginning of the rising loop.
@@ -171,11 +170,11 @@ Yes. The BEQ target (address 16) is after the initialization, so the initializat
 
 **Explaining the gap between prediction and measurement:**
 - **Steady state:** no gap. 14.910 µs predicted and 14.910 µs measured.
-- **First pass:** the measurement (15.177 µs) is slightly shorter than the 430 × 35.416 ns estimate (15.229 µs). The first few clocks after reset run at the initial **25 ns** period, before the PLL output reaches 35.416 ns. See the [comparison section](#analytical-vs-measured-comparison).
+- **First pass:** the measurement (15.177 µs) is slightly shorter than the 430 × 35.416 ns estimate (15.229 µs). The first few clocks after reset run at the initial **25 ns** period, before the PLL output reaches 35.416 ns. 
 
 ---
 
-## Step 5: Think Further, Peak-to-Peak Measurement
+## 6. Step 5: Think Further, Peak-to-Peak Measurement
 
 **Question:** re-measure between two peaks (`RV_TO_DAC = 946`). Is the period still 14.910 µs? Why must a period always be measured between identical points?
 
@@ -195,11 +194,6 @@ T = 22,805,828 ps − 7,895,692 ps = 14,910,136 ps = 14.910136 µs
 
 **Answer:** yes, the peak-to-peak period is the same, 14.910 µs (421 clocks), identical to the zero-to-zero measurement.
 
-### Snapshots
-
-| First pass (reset release → first 0) | Zero-to-zero | Peak-to-peak |
-|:---:|:---:|:---:|
-| ![First pass measurement](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/first_pass_measurement.png?raw=true) | ![Zero to zero](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/zero_to_zero_measurement.png?raw=true) | ![Peak to peak](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/peak_to_peak_measurement.png?raw=true) |
 
 ### Why a period must be measured between identical points
 
@@ -207,7 +201,7 @@ A period is the time after which the waveform repeats exactly. The DAC input is 
 
 ---
 
-## Analytical vs Measured Comparison
+## 7. Analytical vs Measured Comparison
 
 | Case | Analytical | Measured | Difference | Error |
 |---|---:|---:|---:|---:|
@@ -234,13 +228,14 @@ With this correction the analytical first-pass value matches the measured 15.177
 
 ---
 
-## Conclusion
+## 8. Conclusion
 
 The analytical steady-state period of **14.910 µs** (421 clocks × 35.416 ns) matches the GTKWave measurement between identical points exactly, both zero-to-zero (15.298 µs → 30.208 µs) and peak-to-peak at `RV_TO_DAC = 946` (14.910136 µs). The first pass (430 clocks) is longer than the steady state because it includes the initialization instructions, and the final BEQ jumps to address 16, so initialization is not repeated in later passes. The measured first pass of 15.177 µs is slightly shorter than the all-35.416 ns estimate of 15.229 µs because the first few (about 5) clocks run at 25 ns before the PLL output updates; with that correction, prediction and measurement agree. A period must always be measured between identical points (same value, same phase), because the waveform is not uniform within a cycle.
 
 ---
 
-## References
+## 9. References
 
 - Hint repository: https://github.com/hemanthkumardm/SFAL-VSD-SoC-Journey/tree/main/12.%20VSDBabySoC%20Project
 - Verilog source: https://github.com/manili/VSDBabySoC
+---
