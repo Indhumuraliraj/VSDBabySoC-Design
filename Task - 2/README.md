@@ -376,6 +376,13 @@ The cell's delay is analysed to understand whether it is mainly caused by its ce
 ![Critical Cell Delay Analysis](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/largest%20delay.jpeg)
 
 ---
+Think further: why does the flip-flop drive 512 loads?
+
+RVMYTH has a register file of 32 registers × 32 bits (1024 bits). Every bit needs a reset, as in CPU_Xreg_value_a3[xreg] = CPU_reset_a3 ? xreg : ... in rvmyth.v. All of these bits share one reset signal (CPU_reset_a3), so one flip-flop output has to reach hundreds of register bits (about 512 on this net, split by reset polarity). Synthesis does not insert buffers, so a minimum-size dfxtp_1 drives all the loads, which gives the large delay and slew.
+
+Impact: setup is still met only because this is the fast corner. The 10 ns slew is far above the ~1.5 ns max_transition limit, so it is a design-rule violation, and the path would probably fail at a slow corner.
+
+Fix: insert a buffer tree (repair_design with a max-fanout limit), upsize or replicate the reset flop, or distribute the reset per register row in the RTL.
 
 ## 9. Conclusion
 
