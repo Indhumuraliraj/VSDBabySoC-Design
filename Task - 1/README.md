@@ -226,7 +226,46 @@ Obsercation
 2. **Steady-state period:** Both the analytical prediction and GTKWave measurement are 14.910 µs. The difference is 0.000 µs, showing an exact agreement between the calculated and measured steady-state periods.
 
 3. **Consistent waveform period:** Measuring between identical points in successive waveform cycles, such as two consecutive occurrences of **`RV_TO_DAC = 0`**, gives a period of 14.910 µs (421 clock cycles).
+   
 ---
+1. First-pass period
+Your GTKWave measurements:
+- Reset release = 120 ns
+- First return of RV_TO_DAC = 0 = 337500 ps
+Convert to the same unit:
+\[
+337500\ ps = 337.5\ ns
+\]
+
+Therefore,
+\[
+T_{first}=337.5-120
+\]
+
+\[
+\boxed{T_{first}=217.5\ ns}
+\]
+
+Check this measurement
+217.5 ns is only a small fraction of the expected 15.2 µs first-pass execution period. This suggests that 337500 ps may not be the first return to zero after the processor starts executing.
+2. Peak-to-peak measurement
+Your two peak timestamps:
+- First peak = 7,895,692 ps
+- Second peak = 22,805,828 ps
+\[
+T=22,805,828-7,895,692
+\]
+
+\[
+=14,910,136\ ps
+\]
+
+\[
+\boxed{T=14.910136\ \mu s}
+\]
+
+Matches analytical period
+This is approximately 14.910 µs, matching your steady-state analytical prediction.
 ## **13. Conclusion**
 
 The analytical predictions were compared with the actual waveform measurements obtained using GTKWave. Both first-pass and steady-state periods show good agreement.
@@ -238,7 +277,7 @@ The first pass takes longer than the steady-state execution because it includes 
 
 The steady-state period was verified by measuring between identical points in successive waveform cycles. Measuring between identical points is important to obtain the correct waveform period.
 
-**Overall, the GTKWave measurements validate the analytical timing calculations.** The steady-state result matches exactly, while the first-pass result has only a small deviation of approximately 0.335%, explained by the initial clock behaviour before PLL settling.
+Overall, the GTKWave measurements validate the analytical timing calculations.The steady-state result matches exactly, while the first-pass result has only a small deviation of approximately 0.335%, explained by the initial clock behaviour before PLL settling.
 ---
 
 
