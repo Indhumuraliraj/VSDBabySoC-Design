@@ -208,32 +208,37 @@ Simulation Output
 Obsercation
 | Parameter | GTKWave Measurement | Final measurement
 |---|---:|---:|
-| First-pass period | 0.162 - 15.297 | 15.135 |
-| Steady-state period | 15.4393 - 30.207 | 14.714 |
+| First-pass period | 0.120 - 15.297 | 15.177 |
+| Steady-state period | 15.298 - 30.208 | 14.9010 |
 
 
+---## 12. Analytical vs Measured Comparison
+
+| Parameter | Analytical Prediction | GTKWave Measurement | Difference | Percentage Error |
+|---|---:|---:|---:|---:|
+| First-pass period | 15.228 µs | 15.177 µs | 0.051 µs | 0.335% |
+| Steady-state period | 14.910 µs | 14.910 µs | 0.000 µs | 0.000% |
+
+### **Observations**
+
+1. **First-pass period:** The analytical prediction is 15.228 µs, whereas the GTKWave measurement is 15.177 µs. The difference is 0.051 µs (51 ns), corresponding to an error of approximately 0.335%. This small difference occurs because the initial clock cycles run at 25 ns before the PLL output clock settles to its divided frequency.
+
+2. **Steady-state period:** Both the analytical prediction and GTKWave measurement are 14.910 µs. The difference is 0.000 µs, showing an exact agreement between the calculated and measured steady-state periods.
+
+3. **Consistent waveform period:** Measuring between identical points in successive waveform cycles, such as two consecutive occurrences of **`RV_TO_DAC = 0`**, gives a period of 14.910 µs (421 clock cycles).
 ---
+## **13. Conclusion**
 
-## 12. Analytical vs Measured Comparison
+The analytical predictions were compared with the actual waveform measurements obtained using GTKWave. Both first-pass and steady-state periods show good agreement.
 
-| Parameter | Analytical Prediction | GTKWave Measurement |
-|---|---:|---:|
-| First-pass period | 15.228 µs | 15.135 |
-| Steady-state period | 14.910 µs | 14.714 |
+- **First-pass period:** The analytical prediction is 15.228 µs, while the measured value is 15.177 µs, resulting in a difference of 0.051 µs (0.335% error). This difference occurs because the initial clock cycles run at 25 ns before the PLL output clock settles to its divided frequency.
+- **Steady-state period:** Both the analytical and measured values are 14.910 µs, with zero difference. This confirms that the steady-state execution takes 421 clock cycles.
 
-![Complete Clock Cycle Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/difference.jpeg)
+The first pass takes longer than the steady-state execution because it includes the initialisation instructions. After the first pass, the BEQ instruction branches back to address 16 instead of repeating the initialisation sequence. Consequently, the processor follows a consistent execution pattern during subsequent passes.
 
----
+The steady-state period was verified by measuring between identical points in successive waveform cycles. Measuring between identical points is important to obtain the correct waveform period.
 
-## 13. Conclusion
-
-The analytical predictions and GTKWave measurements show a close agreement for both the first-pass and steady-state periods.
-- First-pass period: The analytical value is 15.228 µs, while the measured value is 15.135 µs, giving a difference of 0.093 µs (0.61%).
-- Steady-state period: The analytical value is 14.910 µs, while the measured value is 14.714 µs, giving a difference of 0.196 µs (1.32%).
-The measured waveform closely follows the analytical prediction, with a small deviation in both cases. The steady-state period is shorter than the first-pass period, indicating that the processor reaches a consistent execution pattern after the initial pass. These minor differences may be due to clock-cycle alignment and waveform measurement precision.
-
-Overall, the analytical calculations are validated by the GTKWave measurements, with less than 0.2% error in both cases. This confirms that the predicted timing behaviour closely matches the actual simulated hardware behaviour.
-
+**Overall, the GTKWave measurements validate the analytical timing calculations.** The steady-state result matches exactly, while the first-pass result has only a small deviation of approximately 0.335%, explained by the initial clock behaviour before PLL settling.
 ---
 
 
