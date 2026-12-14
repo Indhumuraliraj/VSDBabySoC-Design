@@ -30,7 +30,15 @@ The simulation waveform is opened in GTKWave to observe the internal and output 
 
 Yosys reads the RTL source files, performs synthesis and generates a standard-cell-mapped Verilog netlist.
 
+### 2.1 Synthesis Using Yosys
 
+Create the synthesis script: [synth.ys](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/src/script/post_synth.ys)
+
+Run the script:
+
+```bash
+yosys -s src/script/synth.ys
+```
 
 ### 2.2 Post-Synthesis Simulation
 
