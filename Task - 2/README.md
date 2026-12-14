@@ -45,8 +45,6 @@ Perform Gate-Level Simulation (GLS) and Multi-Corner Static Timing Analysis (STA
 
 ## 2. Hand-Drawn Block Diagram of the GLS + STA Flow
 
-> Hand-drawn on paper (no software-made diagram).
-
 ![Hand-drawn GLS + STA flow](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/hand_drawn_flow.jpeg)
 
 ---
@@ -61,7 +59,9 @@ Perform Gate-Level Simulation (GLS) and Multi-Corner Static Timing Analysis (STA
 mkdir -p output/post_synth_sim
 ```
 
-**Step 2 – Yosys script:** [post_synth.ys](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/src/script/post_synth.ys)
+**Step 2 – Yosys script:** 
+
+[post_synth.ys](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/src/script/post_synth.ys)
 
 **Step 3 – run**
 
@@ -158,9 +158,9 @@ After this start-up window the two runs agree, as shown at 58.77 µs.
 
 ## 4. Step 2 – Reference STA (13 corners, 10 ns)
 
-Only `create_clock -period 10` on `pll/CLK`. No uncertainty and no I/O delays.
-
 ### 4.1 Reference SDC – `src/sdc/vsdbabysoc_reference.sdc`
+
+Only `create_clock -period 10` on `pll/CLK`. No uncertainty and no I/O delays.
 
 ![Reference SDC](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/sdc_reference.png)
 
@@ -171,11 +171,9 @@ Script: [PVT_13_corner_reference.sh](https://github.com/Indhumuraliraj/VSDBabySo
 ### 4.3 Run
 
 ```bash
-chmod +x src/script/PVT_13_corner_reference.sh
-./src/script/PVT_13_corner_reference.sh
+chmod +x script/PVT_13_corner_reference.sh
+./script/PVT_13_corner_reference.sh
 ```
-
-![Reference STA output](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/pvt_output_reference.png)
 
 ### 4.4 Reference results (10 ns, no uncertainty)
 
@@ -200,8 +198,6 @@ Fast corners meet setup; every slow (`ss`) corner violates setup at 10 ns. Hold 
 ---
 
 ## 5. Step 3 – Prediction (before custom STA)
-
-Done **by hand, on paper, before running Step 4**.
 
 **Setup and hold slack prediction**
 
@@ -232,11 +228,11 @@ Script: [PVT_13_corner_custom.sh](https://github.com/Indhumuraliraj/VSDBabySoC-D
 ### 6.3 Run
 
 ```bash
-chmod +x src/script/PVT_13_corner_custom.sh
-./src/script/PVT_13_corner_custom.sh
+chmod +x script/PVT_13_corner_custom.sh
+./script/PVT_13_corner_custom.sh
 ```
 
-![Custom STA output](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/pvt_output_custom.png)
+
 
 ### 6.4 Custom results (10.25 ns, setup 0.40 ns, hold 0.05 ns)
 
@@ -303,14 +299,6 @@ The minimum-delay path is checked to see whether data reaches the capturing flip
 
 From `report_checks -fields {slew cap fanout}` at `ff_n40C_1v76`:
 
-| Item | Value |
-|---|---|
-| **Cell (largest delay)** | `sky130_fd_sc_hd__dfxtp_1` – the launching reset flip-flop (the path startpoint) |
-| **Fanout** | **512** |
-| Output capacitance | `___ pF` |
-| Input slew | `___ ns` |
-| Output slew | ≈ **10 ns** |
-| Cell delay | `___ ns` |
 
 ![Critical cell delay analysis](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/largest%20delay.jpeg)
 
