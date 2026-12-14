@@ -260,9 +260,11 @@ The reference and custom STA results are plotted to compare the timing behaviour
 
 ### 6.7 Graphical Comparison
 
-| Worst Setup Slack | Worst Hold Slack | WNS Comparison | TNS Comparison |
-|:---:|:---:|:---:|:---:|
-| ![Setup Slack](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/setup%20slack.png) | ![Hold Slack](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/hold%20slack.png) | ![WNS](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/wns.png) | ![TNS](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/tns.png) |
+| Worst Setup Slack | Worst Hold Slack | 
+|:---:|:---:|
+| ![Setup Slack](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/setup%20slack.png) | ![Hold Slack](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/hold%20slack.png) | 
+| WNS Comparison | TNS Comparison |
+| ![WNS](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/wns.png) | ![TNS](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/tns.png) |
 
 ---
 
