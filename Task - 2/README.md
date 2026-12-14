@@ -36,7 +36,7 @@ Yosys reads the RTL source files, performs synthesis and generates a standard-ce
 
 The synthesized netlist is simulated using Icarus Verilog with the required standard-cell and peripheral models.
 
-![Post-Synthesis Simulation](images/post_synthesis_simulation.png)
+![Post-Synthesis Simulation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_sim.png)
 
 ---
 
@@ -61,7 +61,7 @@ After reset and initialisation, the signals are compared at the specified checkp
 
 | Pre-Synthesis RTL Simulation | Post-Synthesis GLS  Simulation |
 |:---:|:---:|
-| ![Pre-Synthesis Waveform](images/pre_synth_waveform.png) | ![Post-Synthesis Waveform](images/post_synth_waveform.png) |
+| ![Pre-Synthesis Waveform](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/pre_synth_58.77.png) | ![Post-Synthesis Waveform](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_58.77.png) |
 
 ### 3.2 Checkpoint Comparison
 
@@ -104,11 +104,7 @@ nano src/sdc/vsdbabysoc_reference.sdc
 
 **SDC contents:**
 
-```tcl
-set_units -time ns
-
-create_clock -name clk -period 10 [get_pins {pll/CLK}]
-```
+![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/sdc_reference.png)
 
 
 
@@ -138,7 +134,7 @@ Run the reference STA:
 ```
 
 output:
-![image]()
+![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/pvt_output_reference.png)
 
 
 
@@ -148,25 +144,26 @@ Use this table and fill all 13 rows using the generated report files.
 
 | Corner | Worst Setup Slack (ns) | Worst Hold Slack (ns) | WNS (ns) | TNS (ns) |
 |---|---:|---:|---:|---:|
-| Corner 1 | | | | |
-| Corner 2 | | | | |
-| Corner 3 | | | | |
-| Corner 4 | | | | |
-| Corner 5 | | | | |
-| Corner 6 | | | | |
-| Corner 7 | | | | |
-| Corner 8 | | | | |
-| Corner 9 | | | | |
-| Corner 10 | | | | |
-| Corner 11 | | | | |
-| Corner 12 | | | | |
-| `ff_n40C_1v76` | **3.2413** | **0.2243** | | |
+| tt_025C_1v80 | 1.2603 | 0.3096 | 0.0000 | 0.0000 |
+| ff_100C_1v65 | 3.1853 | 0.2491 | 0.0000 | 0.0000 |
+| ff_100C_1v95 | 4.6274 | 0.1960 | 0.0000 | 0.0000 |
+| ff_n40C_1v56 | 0.8047 | 0.2915 | 0.0000 | 0.0000 |
+| ff_n40C_1v65 | 2.1788 | 0.2551 | 0.0000 | 0.0000 |
+| ff_n40C_1v76 | 3.2413 | 0.2243 | 0.0000 | 0.0000 |
+| ss_100C_1v40 | -12.5117 | 0.9053 | -12.5117 | -10390.8184 |
+| ss_100C_1v60 | -5.8042 | 0.6420 | -5.8042 | -4376.8208 |
+| ss_n40C_1v28 | -57.1574 | 1.8296 | -57.1574 | -50329.1875 |
+| ss_n40C_1v35 | -36.1855 | 1.3475 | -36.1855 | -31467.5098 |
+| ss_n40C_1v40 | -28.0853 | 1.1249 | -28.0853 | -23873.4785 |
+| ss_n40C_1v44 | -23.7070 | 0.9909 | -23.7070 | -19861.8887 |
+| ss_n40C_1v76 | -6.2654 | 0.5038 | -6.2654 | -4368.2661 |
 
 ---
 
 ## 5. Prediction – Before Custom STA
 
-![Setup and Hold Slack Prediction](images/slack_prediction.png)
+![Setup and Hold Slack Prediction](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/prediction_setup_hold%20slack.jpeg)
+![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/graph.jpeg)
 
 ---
 
@@ -205,17 +202,7 @@ nano src/sdc/custom.sdc
 ```
 
 **SDC contents:**
-
-```tcl
-set_units -time ns
-
-create_clock -name clk -period 10.25 [get_pins {pll/CLK}]
-
-set_clock_uncertainty -setup 0.40 [get_clocks clk]
-
-set_clock_uncertainty -hold 0.05 [get_clocks clk]
-```
-
+![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/sdc_custom.png)
 Check the file:
 
 ```bash
@@ -247,25 +234,25 @@ Run the custom STA:
 ```
 
 output:
-![image]()
+![image](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/pvt_output_custom.png)
 
 ### 6.5 Custom Results Table
 
 | Corner | Worst Setup Slack (ns) | Worst Hold Slack (ns) | WNS (ns) | TNS (ns) |
 |---|---:|---:|---:|---:|
-| Corner 1 | | | | |
-| Corner 2 | | | | |
-| Corner 3 | | | | |
-| Corner 4 | | | | |
-| Corner 5 | | | | |
-| Corner 6 | | | | |
-| Corner 7 | | | | |
-| Corner 8 | | | | |
-| Corner 9 | | | | |
-| Corner 10 | | | | |
-| Corner 11 | | | | |
-| Corner 12 | | | | |
-| `ff_n40C_1v76` | **3.0913** | **0.1743** | | |
+| tt_025C_1v80 | 1.1103 | 0.2596 | 0.0000 | 0.0000 |
+| ff_100C_1v65 | 3.0353 | 0.1991 | 0.0000 | 0.0000 |
+| ff_100C_1v95 | 4.4774 | 0.1460 | 0.0000 | 0.0000 |
+| ff_n40C_1v56 | 0.6547 | 0.2415 | 0.0000 | 0.0000 |
+| ff_n40C_1v65 | 2.0288 | 0.2051 | 0.0000 | 0.0000 |
+| ff_n40C_1v76 | 3.0913 | 0.1743 | 0.0000 | 0.0000 |
+| ss_100C_1v40 | -12.6617 | 0.8553 | -12.6617 | -10537.0010 |
+| ss_100C_1v60 | -5.9542 | 0.5920 | -5.9542 | -4521.5708 |
+| ss_n40C_1v28 | -57.3074 | 1.7796 | -57.3074 | -50480.2344 |
+| ss_n40C_1v35 | -36.3355 | 1.2975 | -36.3355 | -31618.2598 |
+| ss_n40C_1v40 | -28.2353 | 1.0749 | -28.2353 | -24024.0781 |
+| ss_n40C_1v44 | -23.8570 | 0.9409 | -23.8570 | -20012.1895 |
+| ss_n40C_1v76 | -6.4154 | 0.4538 | -6.4154 | -4512.7661 |
 
 ### 6.6 Reference vs Custom Graphs
 
@@ -273,9 +260,11 @@ The reference and custom STA results are plotted to compare the timing behaviour
 
 ### 6.7 Graphical Comparison
 
-| Worst Setup Slack | Worst Hold Slack | WNS Comparison | TNS Comparison |
-|:---:|:---:|:---:|:---:|
-| ![Setup Slack](graphs/worst_setup_slack.png) | ![Hold Slack](graphs/worst_hold_slack.png) | ![WNS](graphs/wns_comparison.png) | ![TNS](graphs/tns_comparison.png) |
+| Worst Setup Slack | Worst Hold Slack | 
+|:---:|:---:|
+| ![Setup Slack](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/setup%20slack.png) | ![Hold Slack](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/hold%20slack.png) | 
+| WNS Comparison | TNS Comparison |
+| ![WNS](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/wns.png) | ![TNS](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/tns.png) |
 
 ---
 
@@ -289,21 +278,21 @@ The detailed timing reports are generated using OpenSTA.
 
 The worst setup path is analysed using maximum path delay.
 
-![Worst Setup Path Report](images/worst_setup_report.png)
+![Worst Setup Path Report](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/setup%20path.png)
 
 The path begins at the launching sequential element, passes through the intermediate combinational cells and terminates at the capturing sequential element.
 
-![Hand-Drawn Worst Setup Path](images/worst_setup_path.png)
+![Hand-Drawn Worst Setup Path](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/worst%20setup%20path.jpeg)
 
 ### 7.2 Worst Hold Path
 
 The worst hold path is analysed using minimum path delay.
 
-![Worst Hold Path Report](images/worst_hold_report.png)
+![Worst Hold Path Report](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/hold%20path.png)
 
 The minimum-delay path is examined to determine whether the data signal reaches the capturing flip-flop early enough to satisfy the hold requirement.
 
-![Hand-Drawn Worst Hold Path](images/worst_hold_path.png)
+![Hand-Drawn Worst Hold Path](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/worst%20hold%20path.jpeg)
 
 ---
 
@@ -322,7 +311,7 @@ The following parameters are considered:
 
 The cell's delay is analysed to understand whether it is mainly caused by its cell type, capacitive load or input slew.
 
-![Critical Cell Delay Analysis](images/critical_cell_analysis.png)
+![Critical Cell Delay Analysis](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/largest%20delay.jpeg)
 
 ---
 
