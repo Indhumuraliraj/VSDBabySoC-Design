@@ -30,19 +30,73 @@ The simulation waveform is opened in GTKWave to observe the internal and output 
 
 Yosys reads the RTL source files, performs synthesis and generates a standard-cell-mapped Verilog netlist.
 
-### 2.1 Synthesis Using Yosys
+### 2.1.1 Synthesis Using Yosys
+
+Yosys is used to synthesise the VSDBabySoC RTL design using the tt_025C_1v80 standard-cell library and generate the gate-level netlist.
+
+Step 1: Create the output directory
+```
+mkdir -p output/post_synth_sim
+```
+Step 2: create & Execute the Yosys synthesis script
 
 Create the synthesis script: [post_synth.ys](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/src/script/post_synth.ys)
 
-Run the script:
-
-```bash
-yosys -s src/script/synth.ys
+Run:
 ```
+yosys -s src/script/post_synth.ys
+```
+To save the synthesis log:
+```
+yosys -s src/script/post_synth.ys \
+-l output/post_synth_sim/yosys_synthesis.log
+```
+Step 3: Check the generated gate-level netlist
+```
+ls -lh output/post_synth_sim/
+```
+Expected output:
+```
+output/post_synth_sim/
+├── vsdbabysoc.synth.v
+└── yosys_synthesis.log
+```
+The generated vsdbabysoc.synth.v netlist is used for post-synthesis Gate-Level Simulation.
+
 
 ### 2.2 Post-Synthesis Simulation
 
 The synthesized netlist is simulated using Icarus Verilog with the required standard-cell and peripheral models.
+
+Step 1: Create the output directory
+```
+mkdir -p output/post_synth_sim
+```
+Step 2: Compile the Gate-Level Simulation
+
+Run the following Icarus Verilog command:
+```
+iverilog -g2012 -DFUNCTIONAL '-DUNIT_DELAY=#1' \
+-I src/include \
+-I src/module \
+-o output/post_synth_sim/gls.out \
+src/module/testbench.v \
+output/post_synth_sim/vsdbabysoc.synth.v \
+src/module/avsdpll.v \
+src/module/avsddac.v \
+src/gls_model/primitives.v \
+~/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v
+```
+Step 3: Run the simulation
+```
+cd output/post_synth_sim
+./post_synth_sim.out
+```
+
+Step 4: Open the waveform in GTKWave
+```
+gtkwave output/post_synth_sim/post_synth_sim.vcd
+```
 
 ![Post-Synthesis Simulation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_sim.png)
 
