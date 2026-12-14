@@ -115,6 +115,7 @@ gtkwave post_synth_sim.vcd
 ![Post-synthesis simulation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_sim.png)
 
 ---
+
 ### 3.3 Compare pre-synthesis RTL vs post-synthesis GLS at 58.77 µs
 
 Both VCDs are opened in GTKWave and the cursor is placed at **58.77 µs**.
@@ -259,6 +260,7 @@ chmod +x script/PVT_13_corner_custom.sh
 | ss_n40C_1v76 | -6.4154 | 0.4538 | -6.4154 | -4512.7661 |
 
 The SDC was applied exactly: setup slack moved by **−0.15 ns** (+0.25 ns period, −0.40 ns uncertainty) and hold slack by **−0.05 ns** at every corner.
+
 ---
 ### 6.5 Graphs (reference and custom on the same plot)
 
@@ -353,4 +355,5 @@ The largest-delay cell on the worst setup path is the launching reset flip-flop,
 - Day 19 multi-corner STA script reference: <https://github.com/arunkpv/vsd-hdp/blob/main/docs/Day_19.md>
 - open_pdks (source of the sky130 Liberty files, not stored in this repo): <https://github.com/RTimothyEdwards/open_pdks>
 - skywater-pdk-libs-sky130_fd_sc_hd: <https://github.com/google/skywater-pdk-libs-sky130_fd_sc_hd>
+  
 ---
