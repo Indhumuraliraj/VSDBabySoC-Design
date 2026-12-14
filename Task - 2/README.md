@@ -152,7 +152,7 @@ After this start-up window the two runs agree, as shown at 58.77 µs.
 
 | RTL: first defined at 0.1625 µs | GLS: first defined at 0.1635 µs |
 |:---:|:---:|
-| ![RTL start-up](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/rtl_startup_0.1625us.png) | ![GLS start-up](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/gls_startup_0.1635us.png) |
+| ![RTL start-up](http://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/pre_synth_sim-x.png) | ![GLS start-up](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%202/images/post_synth_sim-x.png) |
 
 ---
 
