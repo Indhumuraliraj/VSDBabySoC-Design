@@ -4,7 +4,7 @@
 
 1. [Objective](#objective)
 2. [VSDBabySoC Architecture (Hand-drawn Block Diagram)](#vsdbabysoc-architecture-hand-drawn-block-diagram)
-3. [Step 1: Baseline Simulation](#step-1-baseline-simulation)
+3. [Step 1: Pre Synthesis Simulation](#step-1-pre-synthesis-simulation)
 4. [Step 2 & Step 3: Computing Clock Cycles from the Assembly & Prediction by Hand](#step-2-&-step-3-computing-clock-cycles-from-the-assembly-&-prediction-by-hand)
 5. [Step 4: Think and Answer, BEQ Target and Pass 1 vs Pass 2](#step-4-think-and-answer-beq-target-and-pass-1-vs-pass-2)
 6. [Step 5: Think Further, Peak-to-Peak Measurement](#step-5-think-further-peak-to-peak-measurement)
@@ -44,7 +44,7 @@ VSDBabySoC is a mixed-signal SoC made of three IP blocks:
 
 ---
 
-## 3. Step 1: Baseline Simulation
+## 3. Step 1: Pre Synthesis Simulation
 
 **Goal:** run the VSDBabySoC pre-synthesis simulation and capture `REF`, `CLK`, `reset`, `RV_TO_DAC[9:0]` and `OUT`.
 
@@ -126,7 +126,7 @@ Not-taken branch : 0 extra cycles
 
 ### Total clock cycles: Method 2 (combined cost per iteration)
 
-### Cycles per loop iteration (combined)
+### Cycles per loop iteration 
 
 Each loop iteration has 3 instructions (ADD/SUB, ADDI, BNE):
 
