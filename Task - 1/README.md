@@ -106,14 +106,6 @@ The full hand calculation (instructions per loop, iterations, extra instructions
 
 ![Falling Loop Calculation](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/falling%20loop.jpeg?raw=true)
 
-### Cycles per loop iteration
-
-Each loop iteration has 3 instructions (ADD/SUB, ADDI, BNE):
-
-```
-Taken iteration     = 3 + 2 = 5 clock cycles
-Not-taken iteration = 3 clock cycles   (final iteration of each loop)
-```
 
 ###  Branch penalty
 
@@ -126,6 +118,15 @@ Not-taken branch : 0 extra cycles
 
 | ![Branch cost 2](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_2.jpg?raw=true) | ![Branch cost 1](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_1.jpg?raw=true) |
 |:---:|:---:|
+
+### Cycles per loop iteration
+
+Each loop iteration has 3 instructions (ADD/SUB, ADDI, BNE):
+
+```
+Taken iteration     = 3 + 2 = 5 clock cycles
+Not-taken iteration = 3 clock cycles   (final iteration of each loop)
+```
 
 ### Total clock cycles: Method 1 (instruction count + branch penalty)
 
