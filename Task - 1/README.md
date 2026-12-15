@@ -119,20 +119,21 @@ Not-taken branch : 0 extra cycles
 | ![Branch cost 2](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_2.jpg?raw=true) | ![Branch cost 1](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/branch_cost_1.jpg?raw=true) |
 |:---:|:---:|
 
-### Cycles per loop iteration
-
-Each loop iteration has 3 instructions (ADD/SUB, ADDI, BNE):
-
-```
-Taken iteration     = 3 + 2 = 5 clock cycles
-Not-taken iteration = 3 clock cycles   (final iteration of each loop)
-```
 
 ### Total clock cycles: Method 1 (instruction count + branch penalty)
 
 ![Total cycles, method 1](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/total%20clock%20cycle%20-%20method%201.jpeg?raw=true)
 
 ### Total clock cycles: Method 2 (combined cost per iteration)
+
+### Cycles per loop iteration (combined)
+
+Each loop iteration has 3 instructions (ADD/SUB, ADDI, BNE):
+
+```
+Taken iteration     = 3 + 2 = 5 clock cycles ( 3 instructions , 2 branch cost )
+Not-taken iteration = 3 clock cycles   (final iteration of each loop)
+```
 
 ![Total cycles, method 2](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/total%20clock%20cycle%20-%20method%202.jpeg?raw=true)
 
