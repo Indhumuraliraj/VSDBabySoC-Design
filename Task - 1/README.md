@@ -92,7 +92,7 @@ The assembly program has three sections:
 1. **Initialization:** sets the starting register values.
 2. **Rising loop:** increases the output value from 0 to 43.
 3. **Falling loop:** decreases the output value from 43 to 1.
-4. ** Final BEQ:** instruction sends execution back to the start of the rising loop.
+4. **Final BEQ:** instruction sends execution back to the start of the rising loop.
 
 ### Prediction by Hand
 
