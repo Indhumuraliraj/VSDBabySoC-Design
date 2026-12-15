@@ -11,7 +11,7 @@
 7. [Analytical vs Measured Comparison](#analytical-vs-measured-comparison)
 8. [Conclusion](#conclusion)
 9. [References](#references)
-10. [Video Walkthrough](#video-walkthrough)
+
 
 ---
 
@@ -243,6 +243,3 @@ The analytical steady-state period of **14.910 µs** (421 clocks × 35.416 ns) m
 - Verilog source: https://github.com/manili/VSDBabySoC
 ---
 
-## 10. Video Walkthrough
-
-Explanation of the work: [![Watch the walkthrough](https://github.com/Indhumuraliraj/VSDBabySoC-Design/blob/main/Task%20-%201/Images/video_thumbnail.png?raw=true)](YOUR_VIDEO_LINK)
